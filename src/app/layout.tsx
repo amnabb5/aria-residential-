@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   keywords: ["Aria Residences", "apartments", "3D walkthrough", "real estate", "luxury living", "Next.js", "React Three Fiber"],
   authors: [{ name: "Aria Residences" }],
   icons: {
-    icon: "/logo.svg",
+    icon: "/aria-mark.png",
   },
   openGraph: {
     title: "Aria Residences — Tour Any Apartment in 3D",

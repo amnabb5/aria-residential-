@@ -58,6 +58,7 @@ async function main() {
     'hdri/citrus_orchard_puresky_2k.hdr', // desktop tier
     'hdri/citrus_orchard_puresky_1k.hdr', // mobile/iOS safe tier (~6MB VRAM)
     'sw.js', // service worker (on-device caching)
+    'aria-mark.png', // brand mark favicon
   ];
 
   // Marketing imagery — copy the whole folder (small files).

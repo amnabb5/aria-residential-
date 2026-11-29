@@ -5,6 +5,10 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build && node scripts/prepare-deploy.mjs",
+    "cf:build": "node scripts/cloudflare-build.mjs",
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "cf:deploy": "npm run cf:build && wrangler deploy",
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "dist": "npm run build && node scripts/package-deploy.mjs",
     "start": "node -e \"process.env.HOSTNAME='0.0.0.0'; require('./.next/standalone/server.js')\"",
     "lint": "eslint .",
@@ -88,6 +92,7 @@
     "zustand": "^5.0.6"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
     "@tailwindcss/postcss": "^4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -97,7 +102,8 @@
     "eslint-config-next": "^16.1.1",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.5",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.169.1"
   },
   "overrides": {
     "@types/three": "$@types/three"

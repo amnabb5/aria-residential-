@@ -31,6 +31,10 @@ async function exists(p) {
 }
 
 async function main() {
+  // OpenNext invokes the package build script but does not produce a Node
+  // standalone server. Its own build pipeline handles assets for Workers.
+  if (process.env.CLOUDFLARE_BUILD === '1') return;
+
   if (!(await exists(standalone))) {
     console.error('✗ .next/standalone not found — run `next build` first.');
     process.exit(1);

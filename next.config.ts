@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Standalone output is used by Render; OpenNext needs the regular Next build.
+  output: process.env.CLOUDFLARE_BUILD === "1" ? undefined : "standalone",
   /* Gzip/brotli responses served by the standalone Node server. */
   compress: true,
   /* config options here */
